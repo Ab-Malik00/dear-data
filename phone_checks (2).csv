@@ -1,0 +1,126 @@
+check_id,date,day,time,location,trigger,app,duration_mins,with_others,app_type,purpose,time_precision
+PHN-001,01/11/2026,Sun,03:30,,,TikTok,,,Entertainment,Watching videos,exact
+PHN-002,01/11/2026,Sun,07:00,,,No app opened,,,None,,hour
+PHN-003,01/11/2026,Sun,08:00,,,Gmail,,,Email,Orders & applications,hour
+PHN-004,01/11/2026,Sun,08:00,,,Bus Times,,,Travel,Checking bus times,hour
+PHN-005,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-006,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-007,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-008,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-009,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-010,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-011,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-012,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-013,01/11/2026,Sun,08:00,,,No app opened,,,None,,hour
+PHN-014,01/11/2026,Sun,09:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-015,01/11/2026,Sun,09:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-016,01/11/2026,Sun,09:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-017,01/11/2026,Sun,09:00,,,Bus Times,,,Travel,Checking bus times,hour
+PHN-018,01/11/2026,Sun,09:00,,,Bus Times,,,Travel,Checking bus times,hour
+PHN-019,01/11/2026,Sun,09:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-020,01/11/2026,Sun,09:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-021,01/11/2026,Sun,09:00,,,Preview,,,Photos,Viewing files & photos,hour
+PHN-022,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-023,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-024,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-025,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-026,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-027,01/11/2026,Sun,09:00,,,No app opened,,,None,,hour
+PHN-028,01/11/2026,Sun,10:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-029,01/11/2026,Sun,10:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-030,01/11/2026,Sun,10:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-031,01/11/2026,Sun,10:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-032,01/11/2026,Sun,10:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-033,01/11/2026,Sun,10:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-034,01/11/2026,Sun,10:00,,,Preview,,,Photos,Viewing files & photos,hour
+PHN-035,01/11/2026,Sun,10:00,,,Preview,,,Photos,Viewing files & photos,hour
+PHN-036,01/11/2026,Sun,10:00,,,No app opened,,,None,,hour
+PHN-037,01/11/2026,Sun,10:00,,,No app opened,,,None,,hour
+PHN-038,01/11/2026,Sun,10:00,,,No app opened,,,None,,hour
+PHN-039,01/11/2026,Sun,10:00,,,No app opened,,,None,,hour
+PHN-040,01/11/2026,Sun,11:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-041,01/11/2026,Sun,11:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-042,01/11/2026,Sun,11:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-043,01/11/2026,Sun,11:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-044,01/11/2026,Sun,11:00,,,No app opened,,,None,,hour
+PHN-045,01/11/2026,Sun,11:00,,,No app opened,,,None,,hour
+PHN-046,01/11/2026,Sun,11:00,,,No app opened,,,None,,hour
+PHN-047,01/11/2026,Sun,12:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-048,01/11/2026,Sun,12:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-049,01/11/2026,Sun,12:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-050,01/11/2026,Sun,12:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-051,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-052,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-053,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-054,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-055,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-056,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-057,01/11/2026,Sun,12:00,,,No app opened,,,None,,hour
+PHN-058,01/11/2026,Sun,13:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-059,01/11/2026,Sun,13:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-060,01/11/2026,Sun,13:00,,,No app opened,,,None,,hour
+PHN-061,01/11/2026,Sun,13:00,,,No app opened,,,None,,hour
+PHN-062,01/11/2026,Sun,13:00,,,No app opened,,,None,,hour
+PHN-063,01/11/2026,Sun,14:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-064,01/11/2026,Sun,14:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-065,01/11/2026,Sun,14:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-066,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-067,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-068,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-069,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-070,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-071,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-072,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-073,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-074,01/11/2026,Sun,14:00,,,No app opened,,,None,,hour
+PHN-075,01/11/2026,Sun,15:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-076,01/11/2026,Sun,15:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-077,01/11/2026,Sun,15:00,,,WhatsApp,,,Messaging,Messaging work & family,hour
+PHN-078,01/11/2026,Sun,15:00,,,No app opened,,,None,,hour
+PHN-079,01/11/2026,Sun,15:00,,,No app opened,,,None,,hour
+PHN-080,01/11/2026,Sun,16:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-081,01/11/2026,Sun,16:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-082,01/11/2026,Sun,16:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-083,01/11/2026,Sun,16:00,,,Muslim Pro,,,Prayer,Prayer times,hour
+PHN-084,01/11/2026,Sun,16:00,,,No app opened,,,None,,hour
+PHN-085,01/11/2026,Sun,16:00,,,No app opened,,,None,,hour
+PHN-086,01/11/2026,Sun,16:00,,,No app opened,,,None,,hour
+PHN-087,01/11/2026,Sun,16:00,,,No app opened,,,None,,hour
+PHN-088,01/11/2026,Sun,16:00,,,No app opened,,,None,,hour
+PHN-089,01/11/2026,Sun,17:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-090,01/11/2026,Sun,17:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-091,01/11/2026,Sun,17:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-092,01/11/2026,Sun,17:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-093,01/11/2026,Sun,17:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-094,01/11/2026,Sun,17:00,,,No app opened,,,None,,hour
+PHN-095,01/11/2026,Sun,17:00,,,No app opened,,,None,,hour
+PHN-096,01/11/2026,Sun,17:00,,,No app opened,,,None,,hour
+PHN-097,01/11/2026,Sun,17:00,,,No app opened,,,None,,hour
+PHN-098,01/11/2026,Sun,18:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-099,01/11/2026,Sun,18:00,,,Safari,,,Browsing,Looking something up,hour
+PHN-100,01/11/2026,Sun,18:00,,,Spotify,,,Music,Listening to music,hour
+PHN-101,01/11/2026,Sun,18:00,,,Maps,,,Travel,Getting directions,hour
+PHN-102,01/11/2026,Sun,18:00,,,Maps,,,Travel,Getting directions,hour
+PHN-103,01/11/2026,Sun,18:00,,,Maps,,,Travel,Getting directions,hour
+PHN-104,01/11/2026,Sun,18:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-105,01/11/2026,Sun,18:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-106,01/11/2026,Sun,18:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-107,01/11/2026,Sun,18:00,,,No app opened,,,None,,hour
+PHN-108,01/11/2026,Sun,18:00,,,No app opened,,,None,,hour
+PHN-109,01/11/2026,Sun,19:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-110,01/11/2026,Sun,19:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-111,01/11/2026,Sun,19:00,,,No app opened,,,None,,hour
+PHN-112,01/11/2026,Sun,20:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-113,01/11/2026,Sun,20:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-114,01/11/2026,Sun,20:00,,,No app opened,,,None,,hour
+PHN-115,01/11/2026,Sun,20:00,,,No app opened,,,None,,hour
+PHN-116,01/11/2026,Sun,21:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-117,01/11/2026,Sun,21:00,,,Snapchat,,,Messaging,Messaging friends,hour
+PHN-118,01/11/2026,Sun,21:00,,,No app opened,,,None,,hour
+PHN-119,01/11/2026,Sun,21:00,,,No app opened,,,None,,hour
+PHN-120,01/11/2026,Sun,22:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-121,01/11/2026,Sun,22:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-122,01/11/2026,Sun,22:00,,,TikTok,,,Entertainment,Watching videos,hour
+PHN-123,01/11/2026,Sun,22:00,,,No app opened,,,None,,hour
+PHN-124,01/11/2026,Sun,23:00,,,Instagram,,,Social,Social media,hour
+PHN-125,01/11/2026,Sun,23:00,,,No app opened,,,None,,hour
