@@ -1,128 +1,119 @@
 // Dear Data 100 : Every time I check my phone
-// Part 1 progress sketch – loads my phone check log and plots each check
+// A 24-hour clock where every pickup is a dot. Dots in the same hour
+// stack outwards, so busier hours grow into longer spikes.
 
-Table checks;
-StringList dates = new StringList();          // each unique day I've recorded
-IntDict perHour = new IntDict();              // how many checks share each date+hour
+Table table;
+ArrayList<Pickup> pickups = new ArrayList<Pickup>();   // one Pickup object per data item
+IntDict perHour = new IntDict();                        // how many pickups so far in each hour
+
+float cx, cy;   // centre of the clock
+
+String[] types = {"Messaging", "Browsing", "Entertainment", "Travel", "Email",
+                  "Music", "Social", "Photos", "Prayer", "None"};
 
 void setup() {
-  size(1000, 500);
-  checks = loadTable("phone_checks.csv", "header");
+  size(800, 850);
+  cx = width / 2;
+  cy = 420;
 
-  for (TableRow row : checks.rows()) {
-    String d = row.getString("date");
-    if (!dates.hasValue(d)) dates.append(d);
-    perHour.increment(hourKey(row));
+  table = loadTable("phone_checks.csv", "header");
+
+  // turn every row of the CSV into a Pickup object
+  for (TableRow row : table.rows()) {
+    String time = row.getString("time");
+    int hour = int(split(time, ':')[0]);
+
+    perHour.increment(str(hour));
+    int stack = perHour.get(str(hour)) - 1;   // 0 for the first pickup in that hour, 1 for the next...
+
+    pickups.add(new Pickup(hour, time, row.getString("app"),
+                           row.getString("app_type"), row.getString("purpose"), stack));
   }
-
-  println("Phone checks recorded so far: " + checks.getRowCount());
-  println("Average time per check (mins): " + nf(averageDuration(), 0, 1));
-  println("Checks where I opened WhatsApp first: " + countByApp("WhatsApp"));
-  noLoop();
+  println("Pickups loaded: " + pickups.size());
 }
 
 void draw() {
-  background(245);
-  fill(30);
-  textSize(22);
-  text("Every time I check my phone", 40, 40);
+  background(250, 248, 243);
+  drawClockFace();
+
+  for (Pickup p : pickups) {
+    p.display(cx, cy);
+  }
+
+  drawTitle();
+  drawLegend();
+
+  // show details of the pickup under the mouse
+  for (Pickup p : pickups) {
+    if (p.isMouseOver()) {
+      p.showLabel();
+      break;
+    }
+  }
+}
+
+void drawClockFace() {
+  noFill();
+  stroke(225);
+  for (int h = 0; h < 24; h++) {
+    float angle = map(h, 0, 24, -HALF_PI, TWO_PI - HALF_PI);
+    line(cx + cos(angle) * 80, cy + sin(angle) * 80,
+         cx + cos(angle) * 250, cy + sin(angle) * 250);
+  }
+  stroke(200);
+  ellipse(cx, cy, 160, 160);
+
+  // only label the four main hours
+  fill(120);
+  textAlign(CENTER, CENTER);
   textSize(14);
-  text(checks.getRowCount() + " checks over " + dates.size() + " day(s)", 40, 62);
-
-  if (checks.getRowCount() == 0) {
-    text("No checks recorded yet – add rows to data/phone_checks.csv", 40, height / 2);
-    return;
+  int[] labels = {0, 6, 12, 18};
+  for (int h : labels) {
+    float angle = map(h, 0, 24, -HALF_PI, TWO_PI - HALF_PI);
+    text(nf(h, 2) + ":00", cx + cos(angle) * 275, cy + sin(angle) * 275);
   }
 
-  float left = 140, right = width - 40;
-  float hourWidth = (right - left) / 24.0;
+  fill(60);
+  textSize(28);
+  text(pickups.size(), cx, cy - 8);
+  textSize(12);
+  text("pickups", cx, cy + 16);
+}
 
-  // time-of-day axis
-  stroke(180);
-  line(left, height - 50, right, height - 50);
-  fill(100);
-  for (int h = 0; h <= 24; h += 3) {
-    float x = map(h, 0, 24, left, right);
-    text(nf(h, 2) + ":00", x - 18, height - 30);
-  }
+void drawTitle() {
+  fill(40);
+  textAlign(LEFT, BASELINE);
+  textSize(22);
+  text("Every time I check my phone", 30, 45);
+  textSize(13);
+  fill(110);
+  text("Sunday 1 November 2026  ·  from iPhone Screen Time  ·  hover over a dot", 30, 68);
+}
 
-  IntDict placed = new IntDict();   // how many checks already drawn in each hour
-  for (TableRow row : checks.rows()) {
-    int dayIndex = dates.index(row.getString("date"));
-    float y = map(dayIndex, 0, max(1, dates.size() - 1), 130, height - 100);
-
-    float x;
-    if (row.getString("time_precision").equals("hour")) {
-      // Screen Time only gives the hour, so spread that hour's checks evenly across it
-      String key = hourKey(row);
-      int n = perHour.get(key);
-      int i = placed.hasKey(key) ? placed.get(key) : 0;
-      placed.set(key, i + 1);
-      x = left + int(timeToHours(row.getString("time"))) * hourWidth + (i + 0.5) / n * hourWidth;
-    } else {
-      x = map(timeToHours(row.getString("time")), 0, 24, left, right);
-    }
-
-    float mins = row.getFloat("duration_mins");
-    float size = Float.isNaN(mins) ? 8 : constrain(mins * 4, 6, 50);
-
+void drawLegend() {
+  textAlign(LEFT, CENTER);
+  textSize(12);
+  for (int i = 0; i < types.length; i++) {
+    float x = 60 + (i % 5) * 140;
+    float y = 755 + (i / 5) * 28;
     noStroke();
-    fill(colourForType(row.getString("app_type")), 200);
-    ellipse(x, y, size, size);
-  }
-
-  fill(80);
-  for (int i = 0; i < dates.size(); i++) {
-    float y = map(i, 0, max(1, dates.size() - 1), 130, height - 100);
-    text(dates.get(i), 40, y + 5);
+    fill(typeColour(types[i]));
+    ellipse(x, y, 12, 12);
+    fill(70);
+    text(types[i].equals("None") ? "No app opened" : types[i], x + 12, y);
   }
 }
 
-// Returns the average minutes per check, ignoring checks with no duration recorded
-float averageDuration() {
-  float total = 0;
-  int count = 0;
-  for (TableRow row : checks.rows()) {
-    float mins = row.getFloat("duration_mins");
-    if (!Float.isNaN(mins)) {
-      total += mins;
-      count++;
-    }
-  }
-  if (count == 0) return 0;
-  return total / count;
-}
-
-// Returns how many checks opened the given app first, e.g. "TikTok"
-int countByApp(String app) {
-  int count = 0;
-  for (TableRow row : checks.rows()) {
-    if (row.getString("app").equals(app)) count++;
-  }
-  return count;
-}
-
-// Converts "HH:MM" into hours as a decimal, e.g. "13:30" -> 13.5
-float timeToHours(String t) {
-  String[] parts = split(t, ':');
-  return int(parts[0]) + int(parts[1]) / 60.0;
-}
-
-// Groups checks by date and hour, e.g. "01/11/2026-18"
-String hourKey(TableRow row) {
-  return row.getString("date") + "-" + int(timeToHours(row.getString("time")));
-}
-
-// Returns a colour for each kind of app
-color colourForType(String type) {
-  if (type.equals("Messaging"))     return color(70, 170, 110);
-  if (type.equals("Social"))        return color(230, 80, 140);
-  if (type.equals("Entertainment")) return color(230, 80, 70);
-  if (type.equals("Browsing"))      return color(90, 140, 220);
-  if (type.equals("Travel"))        return color(240, 170, 50);
-  if (type.equals("Email"))         return color(150, 100, 200);
-  if (type.equals("Music"))         return color(40, 190, 200);
-  if (type.equals("Photos"))        return color(250, 120, 30);
-  if (type.equals("Prayer"))        return color(30, 120, 80);
-  return color(190);   // None: picked up without opening an app
+// returns the colour used for each type of app
+color typeColour(String type) {
+  if (type.equals("Messaging"))     return color(46, 160, 100);
+  if (type.equals("Browsing"))      return color(66, 120, 220);
+  if (type.equals("Entertainment")) return color(225, 60, 70);
+  if (type.equals("Travel"))        return color(240, 165, 30);
+  if (type.equals("Email"))         return color(140, 90, 200);
+  if (type.equals("Music"))         return color(30, 185, 200);
+  if (type.equals("Social"))        return color(225, 80, 160);
+  if (type.equals("Photos"))        return color(245, 110, 30);
+  if (type.equals("Prayer"))        return color(20, 110, 80);
+  return color(195);                // None
 }
